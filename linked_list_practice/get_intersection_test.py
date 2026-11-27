@@ -6,6 +6,9 @@ def get_intersection(list1, list2):
     if not list1 or not list2:
         return None
 
+    if list1 == list2:
+        return list1
+
     l1 = list1
     l2 = list2
 
