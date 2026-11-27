@@ -301,5 +301,6 @@ class LinkedList:
                 pointer = pointer.next
                 skipped += 1
 
+        hold.next = None
         self.tail = hold
         self.len = self.len - skipped
