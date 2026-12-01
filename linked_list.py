@@ -308,6 +308,10 @@ class LinkedList:
     def rotate(self, k):
 
         the_len = self.length()
+
+        if k <= 0 or k >= the_len:
+            return
+
         new_tail = the_len - k
 
         self.tail.next = self.head
