@@ -304,3 +304,21 @@ class LinkedList:
         hold.next = None
         self.tail = hold
         self.len = self.len - skipped
+
+    def rotate(self, k):
+
+        the_len = self.length()
+        new_tail = the_len - k
+
+        self.tail.next = self.head
+
+        pos = 1
+        pointer = self.head
+        while pos != new_tail:
+            if pos == new_tail:
+                self.head = pointer.next
+                self.tail = pointer
+                pointer.next = None
+                break
+            pointer = pointer.next
+            pos += 1
