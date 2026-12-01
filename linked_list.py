@@ -318,7 +318,7 @@ class LinkedList:
 
         pos = 1
         pointer = self.head
-        while pos != new_tail:
+        while pointer is not None:
             if pos == new_tail:
                 self.head = pointer.next
                 self.tail = pointer
