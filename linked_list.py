@@ -309,7 +309,10 @@ class LinkedList:
 
         the_len = self.length()
 
-        if k <= 0 or k >= the_len:
+        if the_len == 1:
+            return
+
+        if k <= 0 or k % the_len == 0:
             return
 
         new_tail = the_len - k
