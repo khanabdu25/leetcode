@@ -33,6 +33,8 @@ class BinarySearchTree:
 
         found = False
         pointer = self.root
+        if pointer is None:
+            return False
         while not found:
             if value == pointer.value:
                 return True
