@@ -28,3 +28,21 @@ class BinarySearchTree:
                     break
                 else:
                     pointer = pointer.right
+
+    def search(self, value):
+
+        found = False
+        pointer = self.root
+        while not found:
+            if value == pointer.value:
+                return True
+            elif value < pointer.value:
+                if pointer.left is None:
+                    return False
+                else:
+                    pointer = pointer.left
+            elif value > pointer.value:
+                if pointer.right is None:
+                    return False
+                else:
+                    pointer = pointer.right
