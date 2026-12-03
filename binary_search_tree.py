@@ -14,7 +14,10 @@ class BinarySearchTree:
             self.root = new
             return
         while not inserted:
-            if value < pointer.value:
+            if value == pointer.value:
+                inserted = True
+                break
+            elif value < pointer.value:
                 if pointer.left is None:
                     pointer.left = new
                     inserted = True
