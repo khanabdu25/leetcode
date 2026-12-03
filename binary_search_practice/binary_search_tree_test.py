@@ -2,6 +2,8 @@ from binary_search_tree import BinarySearchTree
 
 bst = BinarySearchTree()
 
+print(bst.search(8))
+
 bst.insert(8)
 bst.insert(3)
 bst.insert(10)
