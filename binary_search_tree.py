@@ -1,0 +1,30 @@
+from tree_node import TreeNode
+
+
+class BinarySearchTree:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, value):
+        new = TreeNode(value)
+
+        inserted = False
+        pointer = self.root
+        if pointer is None:
+            self.root = new
+            return
+        while not inserted:
+            if value < pointer.value:
+                if pointer.left is None:
+                    pointer.left = new
+                    inserted = True
+                    break
+                else:
+                    pointer = pointer.left
+            elif value > pointer.value:
+                if pointer.right is None:
+                    pointer.right = new
+                    inserted = True
+                    break
+                else:
+                    pointer = pointer.right
