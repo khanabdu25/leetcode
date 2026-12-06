@@ -78,3 +78,28 @@ class BinarySearchTree:
         self.collect_inorder(pointer, result)
 
         return result
+
+    def collect_preorder(self, node: TreeNode, result):
+        if node.left is None and node.right is None:
+            result.append(node.value)
+        elif node.left is None:
+            result.append(node.value)
+            self.collect_preorder(node.right, result)
+        elif node.right is None:
+            result.append(node.value)
+            self.collect_preorder(node.left, result)
+        else:
+            result.append(node.value)
+            self.collect_preorder(node.left, result)
+            self.collect_preorder(node.right, result)
+
+    def preorder(self):
+        pointer = self.root
+
+        result = []
+
+        if pointer is None:
+            return result
+        
+        self.collect_preorder(pointer, result)
+            return result
