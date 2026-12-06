@@ -100,6 +100,7 @@ class BinarySearchTree:
 
         if pointer is None:
             return result
-        
+
         self.collect_preorder(pointer, result)
-            return result
+
+        return result
