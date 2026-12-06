@@ -52,23 +52,29 @@ class BinarySearchTree:
                 else:
                     pointer = pointer.right
 
-    def collect_inorder(self, node: TreeNode):
+    def collect_inorder(self, node: TreeNode, result):
         if node.left is None and node.right is None:
-            return [node.value]
-        if node.left is None:
-            return [node.value] + self.collect_inorder(node.right)
-        if node.right is None:
-            return self.collect_inorder(node.left) + [node.value]
-        return (
-            self.collect_inorder(node.left)
-            + [node.value]
-            + self.collect_inorder(node.right)
-        )
+            result.append(node.value)
+        elif node.left is None:
+            result.append(node.value)
+            result.append(self.collect_inorder(node.right, result))
+        elif node.right is None:
+            result.append(self.collect_inorder(node.left, result))
+            result.append(node.value)
+
+        else:
+            result.append(self.collect_inorder(node.left, result))
+            result.append(node.value)
+            result.append(self.collect_inorder(node.right, result))
 
     def inorder(self):
         pointer = self.root
 
-        if pointer is None:
-            return []
+        result = []
 
-        return self.collect_inorder(pointer)
+        if pointer is None:
+            return result
+
+        self.collect_inorder(pointer, result)
+
+        return result
