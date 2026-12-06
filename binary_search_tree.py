@@ -57,15 +57,15 @@ class BinarySearchTree:
             result.append(node.value)
         elif node.left is None:
             result.append(node.value)
-            result.append(self.collect_inorder(node.right, result))
+            self.collect_inorder(node.right, result)
         elif node.right is None:
-            result.append(self.collect_inorder(node.left, result))
+            self.collect_inorder(node.left, result)
             result.append(node.value)
 
         else:
-            result.append(self.collect_inorder(node.left, result))
+            self.collect_inorder(node.left, result)
             result.append(node.value)
-            result.append(self.collect_inorder(node.right, result))
+            self.collect_inorder(node.right, result)
 
     def inorder(self):
         pointer = self.root
