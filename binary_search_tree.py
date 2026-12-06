@@ -106,18 +106,12 @@ class BinarySearchTree:
         return result
 
     def collect_postorder(self, node: TreeNode, result):
-        if node.left is None and node.right is None:
-            result.append(node.value)
-        elif node.left is None:
-            self.collect_postorder(node.right, result)
-            result.append(node.value)
-        elif node.right is None:
-            self.collect_postorder(node.left, result)
-            result.append(node.value)
-        else:
-            self.collect_postorder(node.left, result)
-            self.collect_postorder(node.right, result)
-            result.append(node.value)
+        if node is None:
+            return
+
+        self.collect_postorder(node.left, result)
+        self.collect_postorder(node.right, result)
+        result.append(node.value)
 
     def postorder(self):
         pointer = self.root
