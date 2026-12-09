@@ -131,10 +131,10 @@ class BinarySearchTree:
 
         addend = 1 / 2**maximum
 
-        maximum += addend
-
-        return self.inorder_depth(node.left, maximum) + self.inorder_depth(
-            node.right, maximum
+        return (
+            addend
+            + self.inorder_depth(node.left, maximum + 1)
+            + self.inorder_depth(node.right, maximum + 1)
         )
 
     def max_depth(self):
