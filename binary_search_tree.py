@@ -145,3 +145,34 @@ class BinarySearchTree:
         maximum = self.depth_helper(pointer)
 
         return maximum
+
+    def is_valid_tree(self, node: TreeNode, parent, direction):
+        if node is None:
+            return True
+
+        is_valid_left = self.is_valid_tree(node.left, node.value, "left")
+        is_valid_right = self.is_valid_tree(node.right, node.value, "right")
+
+        if direction is None and is_valid_left and is_valid_right:
+            return True
+        if (
+            direction == "left"
+            and node.value < parent
+            and is_valid_left
+            and is_valid_right
+        ):
+            return True
+        if (
+            direction == "right"
+            and node.value > parent
+            and is_valid_left
+            and is_valid_right
+        ):
+            return True
+
+        return False
+
+    def is_valid_bst(self):
+        if self.root is None:
+            return True
+        return self.is_valid_tree(self.root, self.root.value, None)
