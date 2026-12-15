@@ -125,24 +125,12 @@ class BinarySearchTree:
 
         return result
 
-    def inorder_depth(self, node: TreeNode, maximum):
+    def inorder_depth(self, node: TreeNode):
         if node is None:
             return 0
 
-        addend = 1 / 2**maximum
-
-        return (
-            addend
-            + self.inorder_depth(node.left, maximum + 1)
-            + self.inorder_depth(node.right, maximum + 1)
-        )
-
-    def inorder_depth_2(self, node: TreeNode):
-        if node is None:
-            return 0
-
-        left_total = self.inorder_depth_2(node.left)
-        right_total = self.inorder_depth_2(node.right)
+        left_total = self.inorder_depth(node.left)
+        right_total = self.inorder_depth(node.right)
 
         return 1 + max(left_total, right_total)
 
@@ -154,6 +142,6 @@ class BinarySearchTree:
         if pointer is None:
             return maximum
 
-        maximum = self.inorder_depth_2(pointer)
+        maximum = self.inorder_depth(pointer)
 
         return maximum
