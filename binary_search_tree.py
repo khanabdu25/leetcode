@@ -137,6 +137,15 @@ class BinarySearchTree:
             + self.inorder_depth(node.right, maximum + 1)
         )
 
+    def inorder_depth_2(self, node: TreeNode):
+        if node is None:
+            return 0
+
+        left_total = self.inorder_depth_2(node.left)
+        right_total = self.inorder_depth_2(node.right)
+
+        return 1 + max(left_total, right_total)
+
     def max_depth(self):
         pointer = self.root
 
@@ -145,6 +154,6 @@ class BinarySearchTree:
         if pointer is None:
             return maximum
 
-        maximum = self.inorder_depth(pointer, 0)
+        maximum = self.inorder_depth_2(pointer)
 
         return maximum
