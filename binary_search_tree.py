@@ -161,14 +161,14 @@ class BinarySearchTree:
             return True
         if (
             direction == "left"
-            and node.value < min(parents)
+            and node.value < parents[-1]
             and is_valid_left
             and is_valid_right
         ):
             return True
         if (
             direction == "right"
-            and node.value > min(parents)
+            and node.value > parents[-1]
             and is_valid_left
             and is_valid_right
         ):
@@ -179,4 +179,4 @@ class BinarySearchTree:
     def is_valid_bst(self):
         if self.root is None:
             return True
-        return self.is_valid_tree(self.root, [self.root.value], None)
+        return self.is_valid_tree(self.root, [], None)
