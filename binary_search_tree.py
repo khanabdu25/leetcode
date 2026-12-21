@@ -150,11 +150,11 @@ class BinarySearchTree:
         if node is None:
             return True
 
-        print(f"this node value is {node.value}")
+        # print(f"this node value is {node.value}")
 
-        print(f"the root side is {root_side}")
+        # print(f"the root side is {root_side}")
 
-        print(f"its parents are {parents}")
+        # print(f"its parents are {parents}")
 
         is_valid_left = self.is_valid_tree(
             node.left,
@@ -171,9 +171,9 @@ class BinarySearchTree:
 
         if direction is None and is_valid_left and is_valid_right:
             return True
-        if len(parents) > 1 and root_side == "left" and node.value > parents[0]:
+        if len(parents) > 1 and root_side == "left" and node.value >= parents[0]:
             return False
-        if len(parents) > 1 and root_side == "right" and node.value < parents[0]:
+        if len(parents) > 1 and root_side == "right" and node.value <= parents[0]:
             return False
 
         if (
