@@ -232,3 +232,37 @@ class BinarySearchTree:
         if self.root is None:
             return True
         return self.is_valid_tree(self.root, None, None)
+
+    def lca(self, node: TreeNode, p, q):
+
+        this_val = node.value
+        # if this_val in (p, q):
+        #     return this_val
+        if node.left is None and node.right is None:
+            return this_val
+
+        if p < this_val and q < this_val:
+            return self.lca(node.left, p, q)
+        if p > this_val and q > this_val:
+            return self.lca(node.right, p, q)
+
+        results = set()
+
+        left = self.lca(node.left, p, q)
+        right = self.lca(node.right, p, q)
+
+        results.add(left)
+        results.add(right)
+
+        if p in results and q in results:
+            return this_val
+        if q in results:
+            return q
+        if p in results:
+            return p
+
+    def lowest_common_ancestor(self, p, q):
+
+        if self.root is None:
+            return None
+        return self.lca(self.root, p, q)
