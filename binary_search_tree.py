@@ -199,31 +199,21 @@ class BinarySearchTree:
     #         return True
     #     return self.is_valid_tree_2(self.root, [], None, None)
 
-    def is_valid_tree(self, node: TreeNode, floor, ceiling, direction, root_side):
+    def is_valid_tree(self, node: TreeNode, floor, ceiling):
         if node is None:
             return True
 
-        # print(f"this node value is {node.value}")
+        print(f"this node value is {node.value}")
 
-        # print(f"floor: {floor} nd ceiling: {ceiling}")
-
-        # print(f"the root side is {root_side}")
-
-        # print(f"its parents are {parents}")
+        print(f"floor: {floor} nd ceiling: {ceiling}")
 
         is_valid_left = self.is_valid_tree(
             node.left,
             floor,
             node.value if ceiling is None else min(ceiling, node.value),
-            "left",
-            "left" if direction is None else root_side,
         )
         is_valid_right = self.is_valid_tree(
-            node.right,
-            node.value if floor is None else max(floor, node.value),
-            ceiling,
-            "right",
-            "right" if direction is None else root_side,
+            node.right, node.value if floor is None else max(floor, node.value), ceiling
         )
 
         if is_valid_left and is_valid_right:
@@ -241,4 +231,4 @@ class BinarySearchTree:
     def is_valid_bst(self):
         if self.root is None:
             return True
-        return self.is_valid_tree(self.root, None, None, None, None)
+        return self.is_valid_tree(self.root, None, None)
