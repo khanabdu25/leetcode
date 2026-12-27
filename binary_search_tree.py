@@ -203,9 +203,9 @@ class BinarySearchTree:
         if node is None:
             return True
 
-        print(f"this node value is {node.value}")
+        # print(f"this node value is {node.value}")
 
-        print(f"floor: {floor} nd ceiling: {ceiling}")
+        # print(f"floor: {floor} nd ceiling: {ceiling}")
 
         # print(f"the root side is {root_side}")
 
@@ -229,10 +229,10 @@ class BinarySearchTree:
         if is_valid_left and is_valid_right:
             if floor is None and ceiling is None:
                 return True
-            if floor is None and node.value < ceiling:
-                return True
-            if ceiling is None and node.value > floor:
-                return True
+            if floor is None:
+                return node.value < ceiling
+            if ceiling is None:
+                return node.value > floor
 
             return node.value > floor and node.value < ceiling
 
