@@ -235,6 +235,9 @@ class BinarySearchTree:
 
     def lca(self, node: TreeNode, p, q):
 
+        if node is None:
+            return node
+
         this_val = node.value
         # if this_val in (p, q):
         #     return this_val
@@ -245,6 +248,8 @@ class BinarySearchTree:
             return self.lca(node.left, p, q)
         if p > this_val and q > this_val:
             return self.lca(node.right, p, q)
+        if (this_val > p and this_val < q) or (this_val > q and this_val < p):
+            return this_val
 
         results = set()
 
