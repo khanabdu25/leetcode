@@ -254,3 +254,13 @@ class BinarySearchTree:
         if self.root is None:
             return None
         return self.lca(self.root, p, q)
+
+    def min_drill(self, node: TreeNode):
+        if node.left is None:
+            return node.value
+        return self.min_drill(node.left)
+
+    def find_min(self):
+        if self.root is None:
+            return None
+        return self.min_drill(self.root)
