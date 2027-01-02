@@ -58,3 +58,13 @@ print("----------------------")
 
 # Test 10: LCA is deep in a left-skewed tree
 print(bst.lowest_common_ancestor(3, 1))  # Expected: 3
+
+# Test: One value is the ancestor of the other
+bst = BinarySearchTree()
+for value in [8, 5, 3]:
+    bst.insert(value)
+
+print(bst.lowest_common_ancestor(3, 5))  # Expected: 5
+print(bst.lowest_common_ancestor(5, 3))  # Expected: 5
+print(bst.lowest_common_ancestor(8, 3))  # Expected: 8
+print(bst.lowest_common_ancestor(3, 8))  # Expected: 8
