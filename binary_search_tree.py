@@ -264,3 +264,13 @@ class BinarySearchTree:
         if self.root is None:
             return None
         return self.min_drill(self.root)
+
+    def max_drill(self, node: TreeNode):
+        if node.right is None:
+            return node.value
+        return self.max_drill(node.right)
+
+    def find_max(self):
+        if self.root is None:
+            return None
+        return self.max_drill(self.root)
