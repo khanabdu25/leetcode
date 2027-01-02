@@ -250,6 +250,8 @@ class BinarySearchTree:
             return self.lca(node.right, p, q)
         if (this_val > p and this_val < q) or (this_val > q and this_val < p):
             return this_val
+        if (this_val == p) or (this_val == q):
+            return this_val
 
         results = set()
 
